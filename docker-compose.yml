@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: telegram-chatbot
+    ports:
+      - "3000:3000"
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - NODE_ENV=production
+      - PORT=3000
+      - REMINDER_MORNING_TIME=07:00
+      - REMINDER_EVENING_TIME=19:00
+      - REMINDER_CLEANUP_TIME=20:00
+    volumes:
+      - ./logs:/app/logs
+      - chatbot-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  chatbot-data:
